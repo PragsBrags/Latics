@@ -1,5 +1,6 @@
 import { Lexer } from "./lexer.js";
 import { Parser } from "./parser.js";
+import render from "./renderer.js";
 import readline from 'readline';
 
 async function getInput(){
@@ -28,7 +29,7 @@ async function main (){
         let token = lexer.tokenize();
         let parsed = new Parser(JSON.parse(token));
         let AST = parsed.parse();
-        console.log(AST);
+        render(AST);
 
     }
 }
